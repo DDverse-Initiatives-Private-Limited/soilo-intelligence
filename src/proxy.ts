@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Public routes — no auth check needed
@@ -9,7 +9,7 @@ export function middleware(req: NextRequest) {
   }
 
   // Firebase auth state lives in the client — redirect happens in each page's useEffect.
-  // The middleware here just ensures the root '/' always goes to /login.
+  // The proxy here just ensures the root '/' always goes to /login.
   if (pathname === '/') {
     return NextResponse.redirect(new URL('/login', req.url));
   }
