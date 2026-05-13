@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
-import { Leaf, AlertCircle } from 'lucide-react';
+import { Leaf, AlertCircle, Sun, Moon } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,6 +12,25 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('soilo_theme');
+      const t = saved === 'light' ? 'light' : 'dark';
+      setTheme(t);
+      document.body.classList.remove('theme-dark', 'theme-light');
+      document.body.classList.add('theme-' + t);
+    } catch {}
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.body.classList.remove('theme-dark', 'theme-light');
+    document.body.classList.add('theme-' + next);
+    try { localStorage.setItem('soilo_theme', next); } catch {}
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -38,6 +57,9 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--bg-0)' }}>
+      <button onClick={toggleTheme} className="fixed top-4 right-4 p-2 rounded-lg hover:bg-3 text-2" style={{ border: '1px solid var(--border)' }}>
+        {theme === 'dark' ? <Sun size={16} style={{ color: 'var(--text-mute)' }} /> : <Moon size={16} style={{ color: 'var(--text-mute)' }} />}
+      </button>
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
