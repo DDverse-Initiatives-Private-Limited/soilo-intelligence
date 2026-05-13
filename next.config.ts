@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
+import { createRequire } from "module";
+
+const require = createRequire(import.meta.url);
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  adapterPath: require.resolve("@next-community/adapter-vercel"),
 };
 
 export default nextConfig;
