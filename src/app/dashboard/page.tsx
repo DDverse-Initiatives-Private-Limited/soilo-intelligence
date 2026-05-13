@@ -1,30 +1,36 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
+import { useStore } from '@/lib/store';
 import { DashboardShell } from '@/components/dashboard/Layout';
+import { ToastContainer } from '@/components/dashboard/Toast';
 import {
   OverviewPage, FieldsPage, InsightsPage, RecommendationsPage,
   FleetPage, ReportsPage, CompliancePage, AlertsPage, SettingsPage,
 } from '@/components/dashboard/pages';
 
-const PAGES: Record<string, React.ComponentType> = {
-  overview:        OverviewPage,
-  fields:          FieldsPage,
-  insights:        InsightsPage,
-  recommendations: RecommendationsPage,
-  fleet:           FleetPage,
-  reports:         ReportsPage,
-  compliance:      CompliancePage,
-  alerts:          AlertsPage,
-  settings:        SettingsPage,
-};
-
 export default function DashboardPage() {
   const { user, loading } = useAuth();
+  const { setNavigate } = useStore();
   const router = useRouter();
   const [page, setPage] = useState('overview');
+  const [reportType, setReportType] = useState('');
+
+  const handleNav = useCallback((key: string) => {
+    if (key.startsWith('reports:')) {
+      setPage('reports');
+      setReportType(key.slice('reports:'.length));
+    } else {
+      setPage(key);
+      setReportType('');
+    }
+  }, []);
+
+  useEffect(() => {
+    setNavigate(handleNav);
+  }, [setNavigate, handleNav]);
 
   useEffect(() => {
     if (!loading && !user) router.push('/login');
@@ -38,11 +44,27 @@ export default function DashboardPage() {
     );
   }
 
-  const PageEl = PAGES[page] || OverviewPage;
+  function renderPage() {
+    switch (page) {
+      case 'overview':        return <OverviewPage />;
+      case 'fields':          return <FieldsPage />;
+      case 'insights':        return <InsightsPage />;
+      case 'recommendations': return <RecommendationsPage />;
+      case 'fleet':           return <FleetPage />;
+      case 'reports':         return <ReportsPage preselectedType={reportType} key={page + reportType} />;
+      case 'compliance':      return <CompliancePage />;
+      case 'alerts':          return <AlertsPage />;
+      case 'settings':        return <SettingsPage />;
+      default:                return <OverviewPage />;
+    }
+  }
 
   return (
-    <DashboardShell page={page} onNav={setPage}>
-      <PageEl key={page} />
-    </DashboardShell>
+    <>
+      <DashboardShell page={page} onNav={handleNav}>
+        {renderPage()}
+      </DashboardShell>
+      <ToastContainer />
+    </>
   );
 }
