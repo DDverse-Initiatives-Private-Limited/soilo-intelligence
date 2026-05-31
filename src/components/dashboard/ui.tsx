@@ -44,9 +44,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function Logo({ size = 22 }: { size?: number }) {
   return (
     <div className="flex items-center gap-2">
-      <div className="rounded-lg flex items-center justify-center"
-           style={{ width: size + 8, height: size + 8, background: 'var(--green-3)' }}>
-        <Icon name="leaf" size={size - 4} style={{ color: 'var(--green-1)' }} />
+      <div style={{ background: '#fff', borderRadius: 10, padding: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name="leaf" size={size} style={{ color: '#1B4332' }} />
       </div>
       <span className="logo-word">Soilo</span>
     </div>

@@ -130,15 +130,21 @@ export const INSIGHTS_AI = [
 ];
 
 export const NAV = [
-  { key: 'overview',        label: 'Overview',        icon: 'home',       badge: null },
-  { key: 'fields',          label: 'Fields',          icon: 'map-pin',    badge: null },
-  { key: 'insights',        label: 'Insights',        icon: 'bar-chart-3', badge: null },
-  { key: 'recommendations', label: 'Recommendations', icon: 'lightbulb',  badge: null },
-  { key: 'fleet',           label: 'Fleet',           icon: 'cpu',        badge: null },
-  { key: 'reports',         label: 'Reports',         icon: 'file-text',  badge: null },
-  { key: 'compliance',      label: 'Compliance',      icon: 'shield',     badge: '4'  },
-  { key: 'alerts',          label: 'Alerts',          icon: 'bell',       badge: '3'  },
-  { key: 'settings',        label: 'Settings',        icon: 'settings',   badge: null },
+  { key: 'overview',        label: 'Overview',          icon: 'layout-dashboard', badge: null       },
+  { key: 'filing',          label: 'Regulatory Filing', icon: 'file-text',        badge: null       },
+  { key: 'esg',             label: 'Sustainability & ESG', icon: 'leaf',           badge: null       },
+  { key: 'carbon',          label: 'Carbon & MRV',      icon: 'activity',         badge: null       },
+  { key: 'verification',    label: 'Verification',      icon: 'shield',           badge: null       },
+  { key: 'fields',          label: 'Fields & Sites',    icon: 'map-pin',          badge: null       },
+  { key: 'fleet',           label: 'Fleet',             icon: 'cpu',              badge: null       },
+  { key: 'insights',        label: 'Insights',          icon: 'trending-up',      badge: null       },
+  { key: 'recommendations', label: 'Recommendations',   icon: 'sparkles',         badge: null       },
+  { key: 'reports',         label: 'Reports',           icon: 'file-text',        badge: null       },
+  { key: 'copilot',         label: 'AI Copilot',        icon: 'bot',              badge: null       },
+  { key: 'analytics',       label: 'Analytics',         icon: 'bar-chart-2',      badge: null       },
+  { key: 'workflow',        label: 'Workflow',          icon: 'check-square',     badge: null       },
+  { key: 'alerts',          label: 'Alerts',            icon: 'bell',             badge: 'alerts'   },
+  { key: 'settings',        label: 'Settings',          icon: 'settings',         badge: null       },
 ];
 
 export const FRAMEWORKS = [
