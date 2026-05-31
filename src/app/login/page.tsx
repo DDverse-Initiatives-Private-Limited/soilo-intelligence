@@ -4,7 +4,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
-import { Leaf, AlertCircle, Sun, Moon } from 'lucide-react';
+import { AlertCircle, Sun, Moon, Leaf } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -56,63 +56,110 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--bg-0)' }}>
-      <button onClick={toggleTheme} className="fixed top-4 right-4 p-2 rounded-lg hover:bg-3 text-2" style={{ border: '1px solid var(--border)' }}>
-        {theme === 'dark' ? <Sun size={16} style={{ color: 'var(--text-mute)' }} /> : <Moon size={16} style={{ color: 'var(--text-mute)' }} />}
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 16px', background: 'var(--bg)' }}>
+      {/* Theme toggle */}
+      <button
+        onClick={toggleTheme}
+        style={{
+          position: 'fixed', top: 16, right: 16,
+          display: 'flex', alignItems: 'center', gap: 8,
+          padding: '8px 12px', borderRadius: 9,
+          color: 'var(--text-muted)', fontSize: 12.5,
+          border: '1px solid var(--border-light)',
+          background: 'none', cursor: 'pointer',
+        }}
+      >
+        {theme === 'dark'
+          ? <Moon size={14} style={{ color: 'var(--text-muted)' }} />
+          : <Sun size={14} style={{ color: 'var(--text-muted)' }} />}
+        <span>{theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
       </button>
-      <div className="w-full max-w-sm">
+
+      <div style={{ width: '100%', maxWidth: 380 }}>
         {/* Logo */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-               style={{ background: 'var(--green-3)' }}>
-            <Leaf size={28} style={{ color: 'var(--green-1)' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 32 }}>
+          <div style={{
+            background: '#fff', borderRadius: 10, padding: 10,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            marginBottom: 12,
+          }}>
+            <Leaf size={28} style={{ color: '#1B4332' }} />
           </div>
-          <span className="logo-word text-2xl">Soilo</span>
-          <p className="text-sm mt-1" style={{ color: 'var(--text-mute)' }}>Soil Intelligence Platform</p>
+          <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text)', letterSpacing: '-0.01em' }}>Sign in to Soilo</div>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 4 }}>Enter your credentials to continue</div>
         </div>
 
         {/* Card */}
-        <div className="card-flat p-8">
-          <h1 className="text-xl font-bold mb-1" style={{ color: 'var(--text-1)' }}>Sign in</h1>
-          <p className="text-sm mb-6" style={{ color: 'var(--text-mute)' }}>
-            Enter the credentials provided by your administrator.
-          </p>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-mute)' }}>
+        <div style={{
+          background: 'var(--surface)',
+          border: '1px solid var(--border-light)',
+          borderRadius: 16,
+          padding: '28px 28px 32px',
+        }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
                 Email
               </label>
               <input
                 type="email"
-                className="input w-full"
                 placeholder="you@example.com"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
                 autoComplete="email"
+                style={{
+                  background: 'var(--input-bg)',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 8,
+                  padding: '9px 12px',
+                  color: 'var(--text)',
+                  fontSize: 13.5,
+                  width: '100%',
+                  outline: 'none',
+                  boxSizing: 'border-box',
+                  fontFamily: 'inherit',
+                }}
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-mute)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
                 Password
               </label>
               <input
                 type="password"
-                className="input w-full"
                 placeholder="••••••••"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
+                style={{
+                  background: 'var(--input-bg)',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 8,
+                  padding: '9px 12px',
+                  color: 'var(--text)',
+                  fontSize: 13.5,
+                  width: '100%',
+                  outline: 'none',
+                  boxSizing: 'border-box',
+                  fontFamily: 'inherit',
+                }}
               />
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg px-3 py-2.5 text-sm"
-                   style={{ background: 'color-mix(in oklab, var(--danger) 12%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in oklab, var(--danger) 25%, transparent)' }}>
-                <AlertCircle size={15} className="shrink-0 mt-0.5" />
+              <div style={{
+                display: 'flex', alignItems: 'flex-start', gap: 8,
+                background: 'rgba(239,68,68,0.1)',
+                border: '1px solid rgba(239,68,68,0.3)',
+                borderRadius: 8,
+                padding: '10px 12px',
+                color: '#ef4444',
+                fontSize: 13,
+              }}>
+                <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>{error}</span>
               </div>
             )}
@@ -120,15 +167,27 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-primary w-full justify-center mt-1"
-              style={{ opacity: loading ? 0.7 : 1 }}
+              style={{
+                background: 'var(--a2)',
+                color: '#fff',
+                borderRadius: 8,
+                padding: '10px',
+                fontSize: 14,
+                fontWeight: 700,
+                width: '100%',
+                border: 'none',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                opacity: loading ? 0.7 : 1,
+                fontFamily: 'inherit',
+                marginTop: 2,
+              }}
             >
               {loading ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
         </div>
 
-        <p className="text-center text-xs mt-6" style={{ color: 'var(--text-mute)' }}>
+        <p style={{ textAlign: 'center', fontSize: 12, color: 'var(--text-dim)', marginTop: 20 }}>
           Access is by invitation only.
         </p>
       </div>

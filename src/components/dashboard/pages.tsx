@@ -1202,3 +1202,145 @@ export function SettingsPage() {
 
 // suppress unused import warnings
 void MiniRing;
+
+// ─── Placeholder Pages ────────────────────────────────────────────────────────
+
+export function FilingPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Regulatory Filing</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Manage submissions across CSRD, Verra, ACR and more</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="file-text" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Regulatory Filing</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Submit and track regulatory filings across CSRD, Verra VCS, ACR, EU CAP and more frameworks.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ESGPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Sustainability & ESG</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Track environmental, social, and governance metrics across your operations</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="leaf" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Sustainability & ESG</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Monitor ESG compliance, biodiversity indicators, soil health trends, and sustainability disclosures in one place.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CarbonPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Carbon & MRV</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Measure, report, and verify carbon sequestration across your fields</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="activity" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Carbon & MRV</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Automated carbon MRV workflows with soil organic carbon tracking, credit projections, and registry-ready reporting.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function VerificationPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Verification</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Third-party audit trails and verification status for all frameworks</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="shield" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Verification</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Manage third-party verification workflows, audit documentation, and verification status across Verra, ACR, and CSRD frameworks.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CopilotPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>AI Copilot</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Ask questions about your fields, compliance, and soil data</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="bot" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>AI Copilot</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Ask natural language questions about your soil data, compliance status, carbon credits, and agronomic recommendations — powered by AI.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AnalyticsPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Analytics</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Deep-dive analytics across fields, parameters, and time periods</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="bar-chart-2" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Analytics</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Explore historical trends, cross-field comparisons, parameter correlations, and predictive soil health analytics.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function WorkflowPage() {
+  return (
+    <div>
+      <div className="flex items-end justify-between mb-5">
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--text)', margin: 0 }}>Workflow</h1>
+          <div style={{ color: 'var(--text-muted)', fontSize: 13.5, marginTop: 4 }}>Automate tasks, approvals, and field management workflows</div>
+        </div>
+      </div>
+      <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, padding: '60px 40px', textAlign: 'center' }}>
+        <Icon name="check-square" size={40} style={{ color: 'var(--a3)', marginBottom: 16 }} />
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Workflow</div>
+        <div style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto' }}>
+          Build automated workflows for soil testing schedules, compliance reminders, agronomic action approvals, and team task management.
+        </div>
+      </div>
+    </div>
+  );
+}
