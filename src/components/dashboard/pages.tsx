@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FarmProducts } from '../commerce/farm-products';
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip as RTooltip,
@@ -552,6 +553,7 @@ export function RecommendationsPage() {
   const list = mode === 'Agronomic' ? RECOMMENDATIONS : COMPLIANCE_RECS;
   return (
     <div className="fade-in">
+      <FarmProducts />
       <PageHeader title="SoiloRx AI Recommendations" subtitle="Auto-generated, field-specific actions" actions={
         <button className="btn btn-ghost"><Icon name="filter" size={14} />Customize</button>
       } />
